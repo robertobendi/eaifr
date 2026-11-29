@@ -21,3 +21,13 @@ The original markers in world-dots-teal.svg had exact longitudes but equirectang
 ## Catherine's list (2026-11-27)
 
 Dots now follow Catherine's research collaborations list (23 institutions, 24 locations: IRD and INGV have two each, INSERM and LOMA share Bordeaux). The inferred legacy locations are dropped. Coordinates are city-level. Legend reads "Research collaborations". The same list is seeded as research_collaborations and shown on /research.
+
+## Rotating maps (2026-11-29)
+
+Per Sara (28 Nov), the homepage rotates five maps; set `map_rotation` to false in home.twig to return to the single global map.
+
+1. Research collaborations worldwide: Catherine's list plus Scripps (San Diego) and UC Santa Barbara, added by her on 28 Nov.
+2. ICTP partnership: Trieste and Kigali in gold; ICTP-SAIFR (Sao Paulo), ICTP-AP (Beijing) and the Meso-American Institute for Sciences (Chiapas), from https://www.ictp.it/home/partner-institutes. Sara's screenshot of the intended institutions was not available; confirm against it.
+3. Africa: the African institutions of the collaborations list, zoomed crop of the world map.
+4. Visiting lecturers: home institutions (city level) of the visiting lecturers in seed-eaifr.php.
+5. Rwanda: Catherine's tentative Rwanda list (28 Nov). Natural Earth 1:110m outline, so the border is approximate. INES in Musanze, KivuWatt in Karongi, Shema Power Lake Kivu in Rubavu; the others are in Kigali.

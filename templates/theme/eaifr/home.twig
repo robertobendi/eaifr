@@ -113,6 +113,22 @@
     .network-key.headquarters { background: var(--gold); }
     .reach__map { margin: 0; min-width: 0; }
     .reach__map img { display: block; width: 100%; height: auto; }
+    .map-slide { margin: 0; }
+    .map-rotator .map-slides { display: grid; }
+    .map-rotator .map-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
+    .map-rotator .map-slide.is-active { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+    @media (prefers-reduced-motion: reduce) { .map-rotator .map-slide, .map-rotator .map-slide.is-active { transition: none; } }
+    .reach p.map-slide__title { font-family: var(--font-sans); font-size: .8125rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin: 0 0 .75rem; max-width: none; line-height: 1.4; }
+    .reach p.map-slide__note { font-family: var(--font-sans); font-size: .8125rem; line-height: 1.6; color: var(--mid); margin: 0; max-width: none; }
+    .map-controls { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; font-family: var(--font-sans); }
+    .map-dots { display: flex; gap: .25rem; }
+    .map-dot { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+    .map-dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(27,40,56,.22); transition: background .2s, transform .2s; }
+    .map-dot.is-active::before { background: var(--teal); transform: scale(1.25); }
+    .map-btn { border: 1px solid rgba(27,40,56,.18); background: #fff; color: var(--ink); border-radius: 4px; min-width: 32px; height: 32px; padding: 0 .6rem; font: inherit; font-size: .8125rem; cursor: pointer; }
+    .map-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .map-btn--pause { margin-left: auto; }
+    .map-dot:focus-visible, .map-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
     /* Events & news */
     .en__grid { display: grid; gap: 4rem; }
@@ -340,15 +356,78 @@
             <p>EAIFR brings together researchers from Rwanda, across Africa and around the world through joint research, teaching and scientific meetings.</p>
             <p><a href="/people">Meet our scientific community →</a></p>
         </div>
-        <figure class="reach__map">
-            <img src="/uploads/svg/world-network.svg" alt="Dotted world map with dark green dots marking EAIFR research collaborations and a gold dot marking EAIFR in Kigali." loading="lazy" decoding="async" width="4776" height="2738">
-            <figcaption>
-                <ul class="network-legend" aria-label="Map legend">
-                    <li><span class="network-key partners" aria-hidden="true"></span>Research collaborations</li>
-                    <li><span class="network-key headquarters" aria-hidden="true"></span>EAIFR, Kigali</li>
-                </ul>
-            </figcaption>
-        </figure>
+        {# Set map_rotation to false to go back to the single global map. #}
+        {% set map_rotation = true %}
+        {% set maps = [
+            {src: 'world-network.svg', title: 'Research collaborations worldwide', green: 'Research collaborations', gold: 'EAIFR, Kigali',
+             alt: 'Dotted world map with dark green dots marking EAIFR research collaborations and a gold dot marking EAIFR in Kigali.'},
+            {src: 'network-ictp.svg', title: 'Part of the ICTP partnership of institutes', green: 'ICTP partner institutes', gold: 'ICTP, Trieste and EAIFR, Kigali',
+             alt: 'Dotted world map with gold dots marking ICTP in Trieste and EAIFR in Kigali, and dark green dots marking the ICTP partner institutes in São Paulo, Beijing and Chiapas.'},
+            {src: 'network-africa.svg', title: 'A growing collaborative network on the continent', green: 'Collaborating institutions', gold: 'EAIFR, Kigali',
+             alt: 'Dotted map of Africa with dark green dots marking collaborating institutions in Kenya, Ethiopia, Uganda, Tanzania, Ghana and Botswana, and a gold dot marking EAIFR in Kigali.'},
+            {src: 'network-lecturers.svg', title: 'An international network of visiting lecturers', green: 'Visiting lecturers’ institutions', gold: 'EAIFR, Kigali',
+             alt: 'Dotted world map with dark green dots marking the home institutions of EAIFR visiting lecturers and a gold dot marking EAIFR in Kigali.'},
+            {src: 'network-rwanda.svg', title: 'A national network within Rwanda', green: 'Partners outside Kigali', gold: 'EAIFR and partners in Kigali',
+             alt: 'Dotted map of Rwanda with a gold dot marking EAIFR in Kigali and dark green dots marking partners in Musanze, Rubavu and Karongi.',
+             note: 'INES Ruhengeri · Rwanda Polytechnic · CMU-Africa · Rwanda Mines, Petroleum and Gas Board · Rwanda Space Agency · Meteo Rwanda · Rwanda Biomedical Centre · REMA · MINEMA · KivuWatt · Shema Power Lake Kivu'}
+        ] %}
+        {% if not map_rotation %}{% set maps = maps|slice(0, 1) %}{% endif %}
+        <div class="reach__map{{ maps|length > 1 ? ' map-rotator' : '' }}"{% if maps|length > 1 %} role="group" aria-roledescription="carousel" aria-label="EAIFR network maps" data-map-rotator{% endif %}>
+{% if maps|length > 1 %}
+            <div class="map-controls">
+                <button type="button" class="map-btn" data-map-prev aria-label="Previous map">←</button>
+                <div class="map-dots">
+                    {% for m in maps %}<button type="button" class="map-dot{{ loop.first ? ' is-active' : '' }}" data-map-go="{{ loop.index0 }}" aria-label="Show map {{ loop.index }}: {{ m.title }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
+                </div>
+                <button type="button" class="map-btn" data-map-next aria-label="Next map">→</button>
+                <button type="button" class="map-btn map-btn--pause" data-map-pause aria-label="Pause map rotation">Pause</button>
+            </div>
+{% endif %}
+            <div class="map-slides">
+                {% for m in maps %}
+                <figure class="map-slide{{ loop.first ? ' is-active' : '' }}"{% if maps|length > 1 %} role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ maps|length }}: {{ m.title }}"{% endif %}>
+                    {% if maps|length > 1 %}<p class="map-slide__title">{{ m.title }}</p>{% endif %}
+                    <img src="/uploads/svg/{{ m.src }}" alt="{{ m.alt }}" loading="lazy" decoding="async" width="4776" height="2738">
+                    <figcaption>
+                        <ul class="network-legend" aria-label="Map legend">
+                            <li><span class="network-key partners" aria-hidden="true"></span>{{ m.green }}</li>
+                            <li><span class="network-key headquarters" aria-hidden="true"></span>{{ m.gold }}</li>
+                        </ul>
+                        {% if m.note is defined %}<p class="map-slide__note">{{ m.note }}</p>{% endif %}
+                    </figcaption>
+                </figure>
+                {% endfor %}
+            </div>
+            {% if maps|length > 1 %}
+            <script>
+            (function () {
+                var root = document.currentScript.closest('[data-map-rotator]');
+                var slides = root.querySelectorAll('.map-slide'), dots = root.querySelectorAll('.map-dot');
+                var pauseBtn = root.querySelector('[data-map-pause]');
+                var i = 0, timer = null, hover = false;
+                var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                function show(n) {
+                    i = (n + slides.length) % slides.length;
+                    slides.forEach(function (s, k) { s.classList.toggle('is-active', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
+                    dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+                }
+                function tick() { if (!paused && !hover && !document.hidden) show(i + 1); }
+                function label() { pauseBtn.textContent = paused ? 'Play' : 'Pause'; pauseBtn.setAttribute('aria-label', paused ? 'Start map rotation' : 'Pause map rotation'); }
+                root.querySelector('[data-map-prev]').addEventListener('click', function () { show(i - 1); });
+                root.querySelector('[data-map-next]').addEventListener('click', function () { show(i + 1); });
+                dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-map-go')); }); });
+                pauseBtn.addEventListener('click', function () { paused = !paused; label(); });
+                root.addEventListener('mouseenter', function () { hover = true; });
+                root.addEventListener('mouseleave', function () { hover = false; });
+                root.addEventListener('focusin', function () { hover = true; });
+                root.addEventListener('focusout', function () { hover = false; });
+                slides.forEach(function (s) { s.querySelector('img').loading = 'eager'; });
+                show(0); label();
+                timer = setInterval(tick, 6000);
+            })();
+            </script>
+            {% endif %}
+        </div>
     </div>
 </section>
 
