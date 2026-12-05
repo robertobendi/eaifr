@@ -98,6 +98,14 @@
     .edu__card .btn-gold { color: var(--deep-forest); }
     .edu__aside { display: grid; gap: 1rem; align-content: start; }
     .edu__aphrica { border-color: rgba(255,255,255,0.22); }
+    .edu__aphrica h3 { margin-bottom: .75rem; }
+    .edu__aphrica .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0 0 1.25rem; }
+    .edu__aphrica .photo-grid img { display: block; width: 100%; height: 115px; object-fit: cover; border-radius: 3px; }
+    .edu__aphrica .programme-points { margin: 1rem 0 0; padding-left: 1.2rem; color: rgba(255,255,255,.84); font-family: var(--font-serif); font-size: 14px; line-height: 1.55; }
+    .edu__aphrica .programme-points li + li { margin-top: .45rem; }
+    .edu__aphrica .universities { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.16); }
+    .edu__aphrica .universities strong { color: var(--gold); font-family: var(--font-sans); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; }
+    .edu__aphrica .universities p { margin-top: .45rem; font-size: 13px; }
 
     /* Global reach */
     .reach__grid { display: grid; gap: 4rem; align-items: center; }
@@ -345,9 +353,22 @@
                 <a href="/academics" class="btn btn-gold">Explore programmes →</a>
             </div>
             <article class="edu__card edu__aphrica">
-                <p class="eyebrow gold">Regional student exchange</p>
+                <figure class="photo-grid">
+                    <img src="/uploads/img/aphrica-students-outdoors.webp" alt="Students and lecturers gathered outside the University of Rwanda Einstein Block in Kigali" loading="lazy" decoding="async">
+                    <img src="/uploads/img/aphrica-students-classroom.webp" alt="Students and lecturers gathered in a physics classroom at EAIFR" loading="lazy" decoding="async">
+                </figure>
+                <p class="eyebrow gold">Students Exchange Programme</p>
                 <h3>Aphrica programme</h3>
-                <p>The Aphrica programme supports student exchange with East African institutions, giving students the chance to learn across the region and build lasting academic connections.</p>
+                <p>EAIFR shares knowledge across East African countries through specialist training for young African scientists, with teachers and experts from leading European research institutions in physics.</p>
+                <ul class="programme-points">
+                    <li>Basic thematic courses at EAIFR in Kigali for EAIFR master’s students and students from other African universities.</li>
+                    <li>Advanced courses for selected master’s students from EAIFR and other African universities.</li>
+                    <li>Conferences, workshops, meetings and round tables with international experts.</li>
+                </ul>
+                <div class="universities">
+                    <strong>Students join us from</strong>
+                    <p>University of Nairobi, Maseno University, Makerere University, Kabianga University, Bomet University, Egerton University, Technical University of Kenya, Moi University, Kaimosi Friends University, Masinde Muliro University of Science and Technology, Kibabii University and Maasai Mara University.</p>
+                </div>
             </article>
         </div>
     </div>
