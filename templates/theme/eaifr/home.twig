@@ -96,6 +96,8 @@
     .edu__card dd { font-family: var(--font-serif); font-size: 15px; color: #fff; margin: 0.25rem 0 0; }
     .edu__card .btn { margin-top: 2rem; }
     .edu__card .btn-gold { color: var(--deep-forest); }
+    .edu__aside { display: grid; gap: 1rem; align-content: start; }
+    .edu__aphrica { border-color: rgba(255,255,255,0.22); }
 
     /* Global reach */
     .reach__grid { display: grid; gap: 4rem; align-items: center; }
@@ -316,6 +318,7 @@
                 <li>An international network of visiting lecturers</li>
                 <li>Global research training opportunities building on local mentorship</li>
                 <li>Diplomas from the University of Rwanda</li>
+                <li>EAR-funded student exchange opportunities</li>
             </ul>
             <dl class="edu__stats">
                 <div>
@@ -325,7 +328,7 @@
                 <div><dt>Programmes</dt><dd>MSc + PhD</dd></div>
             </dl>
         </div>
-        <div>
+        <div class="edu__aside">
             <div class="edu__card">
                 <p class="eyebrow gold">Degree programmes</p>
                 <h3>{{ msc ? msc.field('name', 'MSc in Physics') : 'MSc in Physics' }}{% if phd %} + PhD in Physics{% endif %}</h3>
@@ -341,6 +344,11 @@
                 </dl>
                 <a href="/academics" class="btn btn-gold">Explore programmes →</a>
             </div>
+            <article class="edu__card edu__aphrica">
+                <p class="eyebrow gold">Regional student exchange</p>
+                <h3>Aphrica programme</h3>
+                <p>The Aphrica programme supports student exchange with East African institutions, giving students the chance to learn across the region and build lasting academic connections.</p>
+            </article>
         </div>
     </div>
 </section>
