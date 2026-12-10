@@ -130,14 +130,13 @@
     @media (prefers-reduced-motion: reduce) { .map-rotator .map-slide, .map-rotator .map-slide.is-active { transition: none; } }
     .reach p.map-slide__title { font-family: var(--font-sans); font-size: .8125rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin: 0 0 .75rem; max-width: none; line-height: 1.4; }
     .reach p.map-slide__note { font-family: var(--font-sans); font-size: .8125rem; line-height: 1.6; color: var(--mid); margin: 0; max-width: none; }
-    .map-controls { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; font-family: var(--font-sans); }
+    .map-controls { display: flex; align-items: center; gap: .75rem; margin-top: 1rem; font-family: var(--font-sans); }
     .map-dots { display: flex; gap: .25rem; }
     .map-dot { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
     .map-dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: rgba(27,40,56,.22); transition: background .2s, transform .2s; }
     .map-dot.is-active::before { background: var(--teal); transform: scale(1.25); }
     .map-btn { border: 1px solid rgba(27,40,56,.18); background: #fff; color: var(--ink); border-radius: 4px; min-width: 32px; height: 32px; padding: 0 .6rem; font: inherit; font-size: .8125rem; cursor: pointer; }
     .map-btn:hover { border-color: var(--teal); color: var(--teal); }
-    .map-btn--pause { margin-left: auto; }
     .map-dot:focus-visible, .map-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
     /* Events & news */
@@ -402,16 +401,6 @@
         ] %}
         {% if not map_rotation %}{% set maps = maps|slice(0, 1) %}{% endif %}
         <div class="reach__map{{ maps|length > 1 ? ' map-rotator' : '' }}"{% if maps|length > 1 %} role="group" aria-roledescription="{{ 'carousel'|t }}" aria-label="{{ 'EAIFR network maps'|t }}" data-map-rotator{% endif %}>
-{% if maps|length > 1 %}
-            <div class="map-controls">
-                <button type="button" class="map-btn" data-map-prev aria-label="{{ 'Previous map'|t }}">←</button>
-                <div class="map-dots">
-                    {% for m in maps %}<button type="button" class="map-dot{{ loop.first ? ' is-active' : '' }}" data-map-go="{{ loop.index0 }}" aria-label="{{ 'Show map %n%: %title%'|t|replace({'%n%': loop.index, '%title%': m.title}) }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
-                </div>
-                <button type="button" class="map-btn" data-map-next aria-label="{{ 'Next map'|t }}">→</button>
-                <button type="button" class="map-btn map-btn--pause" data-map-pause aria-label="{{ 'Pause map rotation'|t }}">{{ 'Pause'|t }}</button>
-            </div>
-{% endif %}
             <div class="map-slides">
                 {% for m in maps %}
                 <figure class="map-slide{{ loop.first ? ' is-active' : '' }}"{% if maps|length > 1 %} role="group" aria-roledescription="{{ 'slide'|t }}" aria-label="{{ '%n% of %total%: %title%'|t|replace({'%n%': loop.index, '%total%': maps|length, '%title%': m.title}) }}"{% endif %}>
@@ -427,12 +416,20 @@
                 </figure>
                 {% endfor %}
             </div>
+{% if maps|length > 1 %}
+            <div class="map-controls">
+                <button type="button" class="map-btn" data-map-prev aria-label="{{ 'Previous map'|t }}">←</button>
+                <div class="map-dots">
+                    {% for m in maps %}<button type="button" class="map-dot{{ loop.first ? ' is-active' : '' }}" data-map-go="{{ loop.index0 }}" aria-label="{{ 'Show map %n%: %title%'|t|replace({'%n%': loop.index, '%title%': m.title}) }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
+                </div>
+                <button type="button" class="map-btn" data-map-next aria-label="{{ 'Next map'|t }}">→</button>
+            </div>
+{% endif %}
             {% if maps|length > 1 %}
-            {# English keeps the original single-quoted JS literals so its HTML stays byte-identical. #}{% set js_play = lang == 'en' ? "'Play'" : 'Play'|t|json_encode %}{% set js_pause = lang == 'en' ? "'Pause'" : 'Pause'|t|json_encode %}{% set js_start_label = lang == 'en' ? "'Start map rotation'" : 'Start map rotation'|t|json_encode %}{% set js_pause_label = lang == 'en' ? "'Pause map rotation'" : 'Pause map rotation'|t|json_encode %}<script>
+            <script>
             (function () {
                 var root = document.currentScript.closest('[data-map-rotator]');
                 var slides = root.querySelectorAll('.map-slide'), dots = root.querySelectorAll('.map-dot');
-                var pauseBtn = root.querySelector('[data-map-pause]');
                 var i = 0, timer = null, hover = false;
                 var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 function show(n) {
@@ -441,17 +438,15 @@
                     dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
                 }
                 function tick() { if (!paused && !hover && !document.hidden) show(i + 1); }
-                function label() { pauseBtn.textContent = paused ? {{ js_play|raw }} : {{ js_pause|raw }}; pauseBtn.setAttribute('aria-label', paused ? {{ js_start_label|raw }} : {{ js_pause_label|raw }}); }
                 root.querySelector('[data-map-prev]').addEventListener('click', function () { show(i - 1); });
                 root.querySelector('[data-map-next]').addEventListener('click', function () { show(i + 1); });
                 dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-map-go')); }); });
-                pauseBtn.addEventListener('click', function () { paused = !paused; label(); });
                 root.addEventListener('mouseenter', function () { hover = true; });
                 root.addEventListener('mouseleave', function () { hover = false; });
                 root.addEventListener('focusin', function () { hover = true; });
                 root.addEventListener('focusout', function () { hover = false; });
                 slides.forEach(function (s) { s.querySelector('img').loading = 'eager'; });
-                show(0); label();
+                show(0);
                 timer = setInterval(tick, 6000);
             })();
             </script>
