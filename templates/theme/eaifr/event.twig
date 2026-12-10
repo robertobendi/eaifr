@@ -1,12 +1,12 @@
 {% extends '@theme/layout.twig' %}
 
-{% set title    = entry.field('title', entry.slug) %}
+{% set title    = tf(entry, 'title', entry.slug) %}
 {% set kind     = entry.field('kind', 'seminar') %}
-{% set summary  = entry.field('summary', '') %}
+{% set summary  = tf(entry, 'summary', '') %}
 {% set start    = entry.field('start_date') %}
 {% set ends     = entry.field('end_date') %}
-{% set location = entry.field('location', '') %}
-{% set body     = entry.field('body', '') %}
+{% set location = tf(entry, 'location', '') %}
+{% set body     = tf(entry, 'body', '') %}
 {% set reg_url  = entry.field('registration_url', '') %}
 {% set cover    = entry.field('cover_image', '') %}
 
@@ -23,19 +23,19 @@
         <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
             {% if start %}
             <div>
-                <dt class="eyebrow">When</dt>
+                <dt class="eyebrow">{{ 'When'|t }}</dt>
                 <dd style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink); margin: 0.5rem 0 0;">
                     {% if ends and ends != start %}
-                        {{ start|date('j M Y') }} — {{ ends|date('j M Y') }}
+                        {{ start|ldate('j M Y') }} — {{ ends|ldate('j M Y') }}
                     {% else %}
-                        {{ start|date('j F Y') }}
+                        {{ start|ldate('j F Y') }}
                     {% endif %}
                 </dd>
             </div>
             {% endif %}
             {% if location %}
             <div>
-                <dt class="eyebrow">Where</dt>
+                <dt class="eyebrow">{{ 'Where'|t }}</dt>
                 <dd style="font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink); margin: 0.5rem 0 0;">{{ location }}</dd>
             </div>
             {% endif %}
@@ -47,7 +47,7 @@
             <img src="{{ cover }}" alt="" style="display: block; width: 100%; height: auto; max-height: 42rem; object-fit: contain; border-radius: 4px; margin-top: 2rem;">
         {% endif %}
         {% if reg_url %}
-            <p style="margin-top: 2rem;"><a href="{{ reg_url }}" class="btn btn-teal" target="_blank" rel="noopener">{{ (ends ?: start) and (ends ?: start)|date('U') < 'now'|date('U') ? 'Event details' : 'Registration / details' }} →</a></p>
+            <p style="margin-top: 2rem;"><a href="{{ reg_url }}" class="btn btn-teal" target="_blank" rel="noopener">{{ ((ends ?: start) and (ends ?: start)|date('U') < 'now'|date('U') ? 'Event details' : 'Registration / details')|t }} →</a></p>
         {% endif %}
     </div>
 </section>
@@ -56,7 +56,7 @@
 
     <div class="wrap-narrow prose" style="padding-top: clamp(2rem, 4vw, 3rem);">{{ body|markdown|raw }}</div>
     <div class="wrap-narrow" style="padding-top: 2rem;">
-        <a href="/events" class="btn btn-outline">← All events</a>
+        <a href="/events" class="btn btn-outline">← {{ 'All events'|t }}</a>
     </div>
 </section>
 {% endif %}

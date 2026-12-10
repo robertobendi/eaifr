@@ -1,7 +1,7 @@
 {% extends '@theme/layout.twig' %}
 
-{% block title %}Academics · EAIFR{% endblock %}
-{% block meta_description %}EAIFR's graduate and degree programmes at the University of Rwanda.{% endblock %}
+{% block title %}{{ 'Academics'|t }} · EAIFR{% endblock %}
+{% block meta_description %}{{ 'EAIFR\'s graduate and degree programmes at the University of Rwanda.'|t|raw }}{% endblock %}
 
 {% block head %}
 <style>
@@ -17,35 +17,35 @@
 
 {% block content %}
 {% include '@theme/partials/page-hero.twig' with {
-    eyebrow: 'Academics',
-    title:   'Academics',
+    eyebrow: 'Academics'|t,
+    title:   'Academics'|t,
     accent:  '',
-    summary: 'An exciting center for training the next generations of talent from Rwanda, Africa, and beyond. Study at EAIFR to obtain internationally recognized degrees awarded by the University of Rwanda.',
+    summary: 'An exciting center for training the next generations of talent from Rwanda, Africa, and beyond. Study at EAIFR to obtain internationally recognized degrees awarded by the University of Rwanda.'|t,
     tone:    'cream'
 } %}
 
 <section class="panel bg-warm section-pad" style="position: relative;">
 
     <div class="wrap">
-        <div class="section-intro"><p class="eyebrow">Postgraduate studies</p><h2>Choose your programme</h2><p>Explore the programme structure and entry requirements, then follow the application guidance for your degree.</p></div>
+        <div class="section-intro"><p class="eyebrow">{{ 'Postgraduate studies'|t }}</p><h2>{{ 'Choose your programme'|t }}</h2><p>{{ 'Explore the programme structure and entry requirements, then follow the application guidance for your degree.'|t }}</p></div>
         {% if entries|length > 0 %}
             <div class="prog-list">
                 {% for prog in entries %}
                     <a href="/academics/{{ prog.slug }}" class="prog-card">
-                        <h3>{{ prog.field('name', prog.slug) }}</h3>
-                        {% if prog.field('summary') %}<p>{{ prog.field('summary') }}</p>{% endif %}
+                        <h3>{{ tf(prog, 'name', prog.slug) }}</h3>
+                        {% if prog.field('summary') %}<p>{{ tf(prog, 'summary') }}</p>{% endif %}
                         <div class="meta">
-                            {% if prog.field('duration') %}<span>{{ prog.field('duration') }}</span>{% endif %}
-                            {% if prog.field('applications_open', false) and prog.field('application_window') %}<span>{{ prog.field('application_window') }}</span>{% endif %}
+                            {% if prog.field('duration') %}<span>{{ tf(prog, 'duration') }}</span>{% endif %}
+                            {% if prog.field('applications_open', false) and prog.field('application_window') %}<span>{{ tf(prog, 'application_window') }}</span>{% endif %}
                         </div>
-                        <span class="programme-link">Programme details</span>
+                        <span class="programme-link">{{ 'Programme details'|t }}</span>
                     </a>
                 {% endfor %}
             </div>
         {% else %}
-            <div class="empty-state"><p>Programmes listing coming soon.</p></div>
+            <div class="empty-state"><p>{{ 'Programmes listing coming soon.'|t }}</p></div>
         {% endif %}
-        <aside class="admissions-note"><h2>Preparing an application?</h2><p>Find the MSc application guidelines, FAQs and PhD requirements together in one place.</p><a href="/apply" class="btn btn-outline">Application guidance</a></aside>
+        <aside class="admissions-note"><h2>{{ 'Preparing an application?'|t }}</h2><p>{{ 'Find the MSc application guidelines, FAQs and PhD requirements together in one place.'|t }}</p><a href="/apply" class="btn btn-outline">{{ 'Application guidance'|t }}</a></aside>
     </div>
 </section>
 {% endblock %}

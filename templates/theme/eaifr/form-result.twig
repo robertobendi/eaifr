@@ -1,27 +1,27 @@
 {% extends '@theme/layout.twig' %}
-{% block title %}Thanks · EAIFR{% endblock %}
+{% block title %}{{ 'Thanks'|t }} · EAIFR{% endblock %}
 {% block content %}
 <section class="panel bg-cream section-pad" style="position: relative;">
 
     <div class="wrap-narrow empty-state">
-        <p class="eyebrow">{% if ok|default(false) %}Sent{% else %}Something went wrong{% endif %}</p>
+        <p class="eyebrow">{% if ok|default(false) %}{{ 'Sent'|t }}{% else %}{{ 'Something went wrong'|t }}{% endif %}</p>
         <h1 style="font-family: var(--font-serif); font-weight: 700; font-size: clamp(2rem, 4vw, 2.75rem); margin-top: 1rem; color: var(--ink);">
-            {% if ok|default(false) %}Thanks for reaching out.{% else %}We couldn&rsquo;t submit your message.{% endif %}
+            {% if ok|default(false) %}{{ 'Thanks for reaching out.'|t }}{% else %}{{ 'We couldn&rsquo;t submit your message.'|t|raw }}{% endif %}
         </h1>
 
         <p style="margin-top: 1.5rem;">
             {% if ok|default(false) %}
-                We&rsquo;ll be in touch as soon as possible.
+                {{ 'We&rsquo;ll be in touch as soon as possible.'|t|raw }}
             {% else %}
                 {% if errors|default([])|length > 0 %}
-                    <strong>Some fields need a second look:</strong><br>
+                    <strong>{{ 'Some fields need a second look:'|t }}</strong><br>
                     {% for err in errors %}{{ err }}<br>{% endfor %}
                 {% else %}
-                    Please go back and try again — or email us directly at <a data-eu="info" data-ed="eaifr.org">info [at] eaifr.org</a>.
+                    {{ 'Please go back and try again — or email us directly at <a data-eu="info" data-ed="eaifr.org">info [at] eaifr.org</a>.'|t|raw }}
                 {% endif %}
             {% endif %}
         </p>
-        <p style="margin-top: 2rem;"><a href="/" class="btn btn-teal">← Back to home</a></p>
+        <p style="margin-top: 2rem;"><a href="/" class="btn btn-teal">{{ '← Back to home'|t }}</a></p>
     </div>
 </section>
 {% endblock %}

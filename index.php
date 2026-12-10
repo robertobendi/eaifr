@@ -31,7 +31,17 @@ set_error_handler(function (int $severity, string $message, string $file, int $l
     throw new \ErrorException($message, 0, $severity, $file, $line);
 });
 
+// English + French: /fr/... is served by the same routes (config/i18n.php).
+require $root . '/config/i18n.php';
+EaifrI18n::detect();
+
 $app = new \Pebblestack\Core\App($root);
+EaifrI18n::boot($app);
 $request = \Pebblestack\Core\Request::fromGlobals();
 $response = $app->handle($request);
+
+ob_start();
 $response->send();
+$body = (string) ob_get_clean();
+EaifrI18n::localizeHeaders();
+echo EaifrI18n::localize($body);

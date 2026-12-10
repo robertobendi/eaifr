@@ -1,9 +1,9 @@
 {% extends '@theme/layout.twig' %}
 
-{% set title     = entry.field('title', entry.slug) %}
-{% set excerpt   = entry.field('excerpt', '') %}
+{% set title     = tf(entry, 'title', entry.slug) %}
+{% set excerpt   = tf(entry, 'excerpt', '') %}
 {% set published = entry.field('published_at') %}
-{% set body      = entry.field('body', '') %}
+{% set body      = tf(entry, 'body', '') %}
 {% set tag       = entry.field('tag', '') %}
 
 {% block title %}{{ title }} · EAIFR{% endblock %}
@@ -17,7 +17,7 @@
         <h1 class="page-hero__title">{{ title }}</h1>
 
         {% if published %}
-            <p style="margin-top: 1.5rem; font-family: var(--font-sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal);">{{ published|date('j F Y') }}</p>
+            <p style="margin-top: 1.5rem; font-family: var(--font-sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal);">{{ published|ldate('j F Y') }}</p>
         {% endif %}
         {% if excerpt %}
             <p style="font-family: var(--font-serif); font-size: 1.125rem; line-height: 1.65; color: var(--mid); margin-top: 1rem;">{{ excerpt }}</p>
@@ -28,7 +28,7 @@
 
     <div class="wrap-narrow prose" style="padding-top: clamp(2rem, 4vw, 3rem);">{{ body|markdown|raw }}</div>
     <div class="wrap-narrow" style="padding-top: 2rem;">
-        <a href="/news" class="btn btn-outline">← All news</a>
+        <a href="/news" class="btn btn-outline">← {{ 'All news'|t }}</a>
     </div>
 </section>
 {% endblock %}

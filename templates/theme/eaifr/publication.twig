@@ -7,7 +7,7 @@
 {% set doi     = entry.field('doi', '') %}
 {% set url     = entry.field('url', '') %}
 
-{% block title %}{{ title }} · Publications · EAIFR{% endblock %}
+{% block title %}{{ title }} · {{ 'Publications'|t }} · EAIFR{% endblock %}
 {% block meta_description %}{{ title }} — {{ authors }} ({{ year }}), {{ venue }}.{% endblock %}
 
 {% block content %}
@@ -20,9 +20,9 @@
         {% if authors %}<p style="font-family: var(--font-serif); font-size: 1rem; color: var(--mid); margin-top: 1.1rem;">{{ authors }}</p>{% endif %}
         {% if venue %}<p style="font-family: var(--font-serif); font-style: italic; color: var(--mid); margin-top: 0.4rem;">{{ venue }}</p>{% endif %}
         <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
-            {% if url %}<a href="{{ url }}" target="_blank" rel="noopener" class="btn btn-teal">Read paper →</a>{% endif %}
+            {% if url %}<a href="{{ url }}" target="_blank" rel="noopener" class="btn btn-teal">{{ 'Read paper'|t }} →</a>{% endif %}
             {% if doi %}<a href="https://doi.org/{{ doi }}" target="_blank" rel="noopener" class="btn btn-outline">DOI: {{ doi }}</a>{% endif %}
-            <a href="/publications" class="btn btn-outline">← All publications</a>
+            <a href="/publications" class="btn btn-outline">← {{ 'All publications'|t }}</a>
         </div>
     </div>
 </section>

@@ -1,6 +1,6 @@
 {% extends '@theme/layout.twig' %}
 
-{% block title %}EAIFR — East African Institute for Fundamental Research{% endblock %}
+{% block title %}EAIFR — {{ 'East African Institute for Fundamental Research'|t }}{% endblock %}
 
 {% block head %}
 <style>
@@ -193,36 +193,36 @@
 
     <div class="wrap hero__inner">
         <div>
-            <p class="hero__institute">East African Institute for Fundamental Research <span>(EAIFR)</span></p>
-            <p class="eyebrow gold">Est. 2018</p>
-            <p class="greeting">Murakaza neza · Welcome</p>
-            <h1>Excellence in<br><em>basic science</em><br>for Africa.</h1>
+            <p class="hero__institute">{{ 'East African Institute for Fundamental Research'|t }} <span>(EAIFR)</span></p>
+            <p class="eyebrow gold">{{ 'Est. 2018'|t }}</p>
+            <p class="greeting">{{ 'Murakaza neza · Welcome'|t }}</p>
+            <h1>{{ 'Excellence in<br><em>basic science</em><br>for Africa.'|t|raw }}</h1>
 
-            <p class="lead">Research and degrees in Physics.</p>
+            <p class="lead">{{ 'Research and degrees in Physics.'|t }}</p>
             <div class="ctas">
-                <a href="/research" class="btn btn-gold">Our research <span aria-hidden="true">→</span></a>
-                <a href="/academics" class="btn btn-ghost">Our degrees</a>
+                <a href="/research" class="btn btn-gold">{{ 'Our research'|t }} <span aria-hidden="true">→</span></a>
+                <a href="/academics" class="btn btn-ghost">{{ 'Our degrees'|t }}</a>
             </div>
         </div>
         <aside class="hero__aside">
             <div class="col">
                 <dl>
                     <div>
-                        <dt>Hosted at</dt>
-                        <dd>University of Rwanda<br><span class="sub">College of Science &amp; Technology · Kigali</span></dd>
+                        <dt>{{ 'Hosted at'|t }}</dt>
+                        <dd>{{ 'University of Rwanda'|t }}<br><span class="sub">{{ 'College of Science & Technology · Kigali'|t }}</span></dd>
                     </div>
                     <div>
-                        <dt>Status</dt>
-                        <dd>UNESCO Category II Institute<br><span class="sub">In partnership with ICTP</span></dd>
+                        <dt>{{ 'Status'|t }}</dt>
+                        <dd>{{ 'UNESCO Category II Institute'|t }}<br><span class="sub">{{ 'In partnership with ICTP'|t }}</span></dd>
                     </div>
                     <div>
-                        <dt>Research programmes</dt>
-                        <dd><em>Geophysics</em><br><span class="sub">Volcanology &amp; Observational Seismology</span></dd>
-                        <dd style="margin-top: 0.85rem;"><em>Condensed matter physics</em><br><span class="sub">Materials Discovery and Energy</span></dd>
+                        <dt>{{ 'Research programmes'|t }}</dt>
+                        <dd><em>{{ 'Geophysics'|t }}</em><br><span class="sub">{{ 'Volcanology & Observational Seismology'|t }}</span></dd>
+                        <dd style="margin-top: 0.85rem;"><em>{{ 'Condensed matter physics'|t }}</em><br><span class="sub">{{ 'Materials Discovery and Energy'|t }}</span></dd>
                     </div>
                     <div>
-                        <dt>Research record</dt>
-                        <dd><a href="/publications" style="color: inherit; text-decoration-color: rgba(212,168,67,.65);">{{ publications|length }} publications <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align: middle;"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4zM20 4h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3z"/></svg></a></dd>
+                        <dt>{{ 'Research record'|t }}</dt>
+                        <dd><a href="/publications" style="color: inherit; text-decoration-color: rgba(212,168,67,.65);">{{ '%n% publications'|t|replace({'%n%': publications|length}) }} <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align: middle;"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4zM20 4h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3z"/></svg></a></dd>
                     </div>
                 </dl>
             </div>
@@ -235,25 +235,25 @@
 
     <div class="wrap vision__grid">
         <div>
-            <p class="eyebrow">Welcome · Murakaza neza</p>
-            <h2>An institute for<br><em>science in Africa.</em></h2>
+            <p class="eyebrow">{{ 'Welcome · Murakaza neza'|t }}</p>
+            <h2>{{ 'An institute for<br><em>science in Africa.</em>'|t|raw }}</h2>
 
-            <p class="intro">Established in 2018, EAIFR is a young and dynamic international hub for higher education and research in basic sciences in Africa. It is a teaching and research institute affiliated to the University of Rwanda, with administrative and financial autonomy under Law No 053/2024 of 07/06/2024 governing the University of Rwanda. EAIFR operates under the auspices of UNESCO, with ICTP as a partner institute.</p>
+            <p class="intro">{{ 'Established in 2018, EAIFR is a young and dynamic international hub for higher education and research in basic sciences in Africa. It is a teaching and research institute affiliated to the University of Rwanda, with administrative and financial autonomy under Law No 053/2024 of 07/06/2024 governing the University of Rwanda. EAIFR operates under the auspices of UNESCO, with ICTP as a partner institute.'|t }}</p>
         </div>
         <div>
-            <p class="eyebrow">Our vision</p>
+            <p class="eyebrow">{{ 'Our vision'|t }}</p>
             <ol class="vision__list">
                 <li>
                     <span class="num">01</span>
-                    <span class="body">Deliver academic excellence — quality over quantity.</span>
+                    <span class="body">{{ 'Deliver academic excellence — quality over quantity.'|t }}</span>
                 </li>
                 <li>
                     <span class="num">02</span>
-                    <span class="body">Address African challenges in natural hazards, energy, climate, materials and health.</span>
+                    <span class="body">{{ 'Address African challenges in natural hazards, energy, climate, materials and health.'|t }}</span>
                 </li>
                 <li>
                     <span class="num">03</span>
-                    <span class="body">Create a community of African scientists in an international network for basic science.</span>
+                    <span class="body">{{ 'Create a community of African scientists in an international network for basic science.'|t }}</span>
                 </li>
             </ol>
         </div>
@@ -266,18 +266,18 @@
     <div class="wrap">
         <div class="research__head">
             <div>
-                <p class="eyebrow">Collaborative</p>
-                <h2>Research</h2>
+                <p class="eyebrow">{{ 'Collaborative'|t }}</p>
+                <h2>{{ 'Research'|t }}</h2>
 
             </div>
-            <p>A dynamic hub for local and visiting scientists, with a focus on international collaborations.</p>
+            <p>{{ 'A dynamic hub for local and visiting scientists, with a focus on international collaborations.'|t }}</p>
         </div>
         {% if areas|length > 0 %}
             <div class="research__grid {{ areas|length == 2 ? 'cols-2' : 'cols-3' }}">
                 {% for area in areas %}
                     {% set accent = area.field('accent', 'teal') %}
-                    {% set short  = area.field('short', '') %}
-                    {% set overview = area.field('overview', '') %}
+                    {% set short  = tf(area, 'short', '') %}
+                    {% set overview = tf(area, 'overview', '') %}
                     {% set preview = overview|length > 180 ? overview|slice(0, 180) ~ '…' : overview %}
                     {% set cover = area.field('cover_image', '') %}
                     <a class="research-card accent-{{ accent }}" href="/research/{{ area.slug }}">
@@ -290,19 +290,19 @@
                             {% endif %}
                         </div>
                         <div class="body">
-                            <h3>{{ area.field('name', area.slug) }}</h3>
+                            <h3>{{ tf(area, 'name', area.slug) }}</h3>
                             {% if short %}<p class="subtitle">{{ short }}</p>{% endif %}
                             {% if preview %}<p class="preview">{{ preview }}</p>{% endif %}
-                            <span class="cta">Explore →</span>
+                            <span class="cta">{{ 'Explore →'|t }}</span>
                         </div>
                     </a>
                 {% endfor %}
             </div>
         {% else %}
-            <p style="font-style: italic;">Research areas coming soon.</p>
+            <p style="font-style: italic;">{{ 'Research areas coming soon.'|t }}</p>
         {% endif %}
         <div style="margin-top: 3rem;">
-            <a href="/research" class="btn btn-teal">Research community and output <span aria-hidden="true">→</span></a>
+            <a href="/research" class="btn btn-teal">{{ 'Research community and output'|t }} <span aria-hidden="true">→</span></a>
         </div>
     </div>
 </section>
@@ -315,59 +315,59 @@
 
     <div class="wrap edu__grid">
         <div>
-            <p class="eyebrow gold">Advanced · Education</p>
-            <h2>Training the next generation of<br><em>African physicists.</em></h2>
+            <p class="eyebrow gold">{{ 'Advanced · Education'|t }}</p>
+            <h2>{{ 'Training the next generation of<br><em>African physicists.</em>'|t|raw }}</h2>
 
-            <p class="lead">An exciting centre for training the next generations of talent from Rwanda, Africa and beyond.</p>
-            <p class="eyebrow gold" style="margin-top: 2rem;">We offer</p>
+            <p class="lead">{{ 'An exciting centre for training the next generations of talent from Rwanda, Africa and beyond.'|t }}</p>
+            <p class="eyebrow gold" style="margin-top: 2rem;">{{ 'We offer'|t }}</p>
             <ul class="edu__offer">
-                <li>Internationally accredited M.Sc. and Ph.D. in Physics</li>
-                <li>Scholarships for fully funded tuition</li>
-                <li>An international network of visiting lecturers</li>
-                <li>Global research training opportunities building on local mentorship</li>
-                <li>Diplomas from the University of Rwanda</li>
-                <li>EAR-funded student exchange opportunities</li>
+                <li>{{ 'Internationally accredited M.Sc. and Ph.D. in Physics'|t }}</li>
+                <li>{{ 'Scholarships for fully funded tuition'|t }}</li>
+                <li>{{ 'An international network of visiting lecturers'|t }}</li>
+                <li>{{ 'Global research training opportunities building on local mentorship'|t }}</li>
+                <li>{{ 'Diplomas from the University of Rwanda'|t }}</li>
+                <li>{{ 'EAR-funded student exchange opportunities'|t }}</li>
             </ul>
             <dl class="edu__stats">
                 <div>
-                    <dt>Language</dt>
-                    <dd>English</dd>
+                    <dt>{{ 'Language'|t }}</dt>
+                    <dd>{{ 'English'|t }}</dd>
                 </div>
-                <div><dt>Programmes</dt><dd>MSc + PhD</dd></div>
+                <div><dt>{{ 'Programmes'|t }}</dt><dd>{{ 'MSc + PhD'|t }}</dd></div>
             </dl>
         </div>
         <div class="edu__aside">
             <div class="edu__card">
-                <p class="eyebrow gold">Degree programmes</p>
-                <h3>{{ msc ? msc.field('name', 'MSc in Physics') : 'MSc in Physics' }}{% if phd %} + PhD in Physics{% endif %}</h3>
-                <p>{% if phd %}Choose a two-year MSc or research-led PhD specialising in high energy physics, condensed matter physics, or solid earth geophysics.{% else %}{{ msc ? msc.field('summary', 'A two-year, English-language master\'s programme at the University of Rwanda.') : 'A two-year, English-language master\'s programme at the University of Rwanda.' }}{% endif %}</p>
+                <p class="eyebrow gold">{{ 'Degree programmes'|t }}</p>
+                <h3>{{ msc ? tf(msc, 'name', 'MSc in Physics'|t) : 'MSc in Physics'|t }}{% if phd %} + {{ 'PhD in Physics'|t }}{% endif %}</h3>
+                <p>{% if phd %}{{ 'Choose a two-year MSc or research-led PhD specialising in high energy physics, condensed matter physics, or solid earth geophysics.'|t }}{% else %}{{ msc ? tf(msc, 'summary', 'A two-year, English-language master\'s programme at the University of Rwanda.'|t) : 'A two-year, English-language master\'s programme at the University of Rwanda.'|t }}{% endif %}</p>
                 <dl>
-                    {% if phd and phd.field('application_window') %}
+                    {% if phd and tf(phd, 'application_window') %}
                     <div>
-                        <dt>PhD applications</dt>
-                        <dd>{{ phd.field('application_window') }}</dd>
+                        <dt>{{ 'PhD applications'|t }}</dt>
+                        <dd>{{ tf(phd, 'application_window') }}</dd>
                     </div>
                     {% endif %}
 
                 </dl>
-                <a href="/academics" class="btn btn-gold">Explore programmes →</a>
+                <a href="/academics" class="btn btn-gold">{{ 'Explore programmes →'|t }}</a>
             </div>
             <article class="edu__card edu__aphrica">
                 <figure class="photo-grid">
-                    <img src="/uploads/img/aphrica-students-outdoors.webp" alt="Students and lecturers gathered outside the University of Rwanda Einstein Block in Kigali" loading="lazy" decoding="async">
-                    <img src="/uploads/img/aphrica-students-classroom.webp" alt="Students and lecturers gathered in a physics classroom at EAIFR" loading="lazy" decoding="async">
+                    <img src="/uploads/img/aphrica-students-outdoors.webp" alt="{{ 'Students and lecturers gathered outside the University of Rwanda Einstein Block in Kigali'|t }}" loading="lazy" decoding="async">
+                    <img src="/uploads/img/aphrica-students-classroom.webp" alt="{{ 'Students and lecturers gathered in a physics classroom at EAIFR'|t }}" loading="lazy" decoding="async">
                 </figure>
-                <p class="eyebrow gold">Students Exchange Programme</p>
-                <h3>Aphrica programme</h3>
-                <p>EAIFR shares knowledge across East African countries through specialist training for young African scientists, with teachers and experts from leading European research institutions in physics.</p>
+                <p class="eyebrow gold">{{ 'Students Exchange Programme'|t }}</p>
+                <h3>{{ 'Aphrica programme'|t }}</h3>
+                <p>{{ 'EAIFR shares knowledge across East African countries through specialist training for young African scientists, with teachers and experts from leading European research institutions in physics.'|t }}</p>
                 <ul class="programme-points">
-                    <li>Basic thematic courses at EAIFR in Kigali for EAIFR master’s students and students from other African universities.</li>
-                    <li>Advanced courses for selected master’s students from EAIFR and other African universities.</li>
-                    <li>Conferences, workshops, meetings and round tables with international experts.</li>
+                    <li>{{ 'Basic thematic courses at EAIFR in Kigali for EAIFR master’s students and students from other African universities.'|t }}</li>
+                    <li>{{ 'Advanced courses for selected master’s students from EAIFR and other African universities.'|t }}</li>
+                    <li>{{ 'Conferences, workshops, meetings and round tables with international experts.'|t }}</li>
                 </ul>
                 <div class="universities">
-                    <strong>Students join us from</strong>
-                    <p>University of Nairobi, Maseno University, Makerere University, Kabianga University, Bomet University, Egerton University, Technical University of Kenya, Moi University, Kaimosi Friends University, Masinde Muliro University of Science and Technology, Kibabii University and Maasai Mara University.</p>
+                    <strong>{{ 'Students join us from'|t }}</strong>
+                    <p>{{ 'University of Nairobi, Maseno University, Makerere University, Kabianga University, Bomet University, Egerton University, Technical University of Kenya, Moi University, Kaimosi Friends University, Masinde Muliro University of Science and Technology, Kibabii University and Maasai Mara University.'|t }}</p>
                 </div>
             </article>
         </div>
@@ -379,46 +379,46 @@
 
     <div class="wrap reach__grid">
         <div>
-            <p class="eyebrow">A global network</p>
-            <h2>Rooted in Kigali,<br><em>connected worldwide.</em></h2>
+            <p class="eyebrow">{{ 'A global network'|t }}</p>
+            <h2>{{ 'Rooted in Kigali,<br><em>connected worldwide.</em>'|t|raw }}</h2>
 
-            <p>EAIFR brings together researchers from Rwanda, across Africa and around the world through joint research, teaching and scientific meetings.</p>
-            <p><a href="/people">Meet our scientific community →</a></p>
+            <p>{{ 'EAIFR brings together researchers from Rwanda, across Africa and around the world through joint research, teaching and scientific meetings.'|t }}</p>
+            <p><a href="/people">{{ 'Meet our scientific community →'|t }}</a></p>
         </div>
         {# Set map_rotation to false to go back to the single global map. #}
         {% set map_rotation = true %}
         {% set maps = [
-            {src: 'world-network.svg', title: 'Research collaborations worldwide', green: 'Research collaborations', gold: 'EAIFR, Kigali',
-             alt: 'Dotted world map with dark green dots marking EAIFR research collaborations and a gold dot marking EAIFR in Kigali.'},
-            {src: 'network-ictp.svg', title: 'Part of the ICTP partnership of institutes', green: 'ICTP partner institutes', gold: 'ICTP, Trieste and EAIFR, Kigali',
-             alt: 'Dotted world map with gold dots marking ICTP in Trieste and EAIFR in Kigali, and dark green dots marking the ICTP partner institutes in São Paulo, Beijing and Chiapas.'},
-            {src: 'network-africa.svg', title: 'A growing collaborative network on the continent', green: 'Collaborating institutions', gold: 'EAIFR, Kigali',
-             alt: 'Dotted map of Africa with dark green dots marking collaborating institutions in Kenya, Ethiopia, Uganda, Tanzania, Ghana and Botswana, and a gold dot marking EAIFR in Kigali.'},
-            {src: 'network-lecturers.svg', title: 'An international network of visiting lecturers', green: 'Visiting lecturers’ institutions', gold: 'EAIFR, Kigali',
-             alt: 'Dotted world map with dark green dots marking the home institutions of EAIFR visiting lecturers and a gold dot marking EAIFR in Kigali.'},
-            {src: 'network-rwanda.svg', title: 'A national network within Rwanda', green: 'Partners outside Kigali', gold: 'EAIFR and partners in Kigali',
-             alt: 'Dotted map of Rwanda with a gold dot marking EAIFR in Kigali and dark green dots marking partners in Musanze, Rubavu and Karongi.',
+            {src: 'world-network.svg', title: 'Research collaborations worldwide'|t, green: 'Research collaborations'|t, gold: 'EAIFR, Kigali'|t,
+             alt: 'Dotted world map with dark green dots marking EAIFR research collaborations and a gold dot marking EAIFR in Kigali.'|t},
+            {src: 'network-ictp.svg', title: 'Part of the ICTP partnership of institutes'|t, green: 'ICTP partner institutes'|t, gold: 'ICTP, Trieste and EAIFR, Kigali'|t,
+             alt: 'Dotted world map with gold dots marking ICTP in Trieste and EAIFR in Kigali, and dark green dots marking the ICTP partner institutes in São Paulo, Beijing and Chiapas.'|t},
+            {src: 'network-africa.svg', title: 'A growing collaborative network on the continent'|t, green: 'Collaborating institutions'|t, gold: 'EAIFR, Kigali'|t,
+             alt: 'Dotted map of Africa with dark green dots marking collaborating institutions in Kenya, Ethiopia, Uganda, Tanzania, Ghana and Botswana, and a gold dot marking EAIFR in Kigali.'|t},
+            {src: 'network-lecturers.svg', title: 'An international network of visiting lecturers'|t, green: 'Visiting lecturers’ institutions'|t, gold: 'EAIFR, Kigali'|t,
+             alt: 'Dotted world map with dark green dots marking the home institutions of EAIFR visiting lecturers and a gold dot marking EAIFR in Kigali.'|t},
+            {src: 'network-rwanda.svg', title: 'A national network within Rwanda'|t, green: 'Partners outside Kigali'|t, gold: 'EAIFR and partners in Kigali'|t,
+             alt: 'Dotted map of Rwanda with a gold dot marking EAIFR in Kigali and dark green dots marking partners in Musanze, Rubavu and Karongi.'|t,
              note: 'INES Ruhengeri · Rwanda Polytechnic · CMU-Africa · Rwanda Mines, Petroleum and Gas Board · Rwanda Space Agency · Meteo Rwanda · Rwanda Biomedical Centre · REMA · MINEMA · KivuWatt · Shema Power Lake Kivu'}
         ] %}
         {% if not map_rotation %}{% set maps = maps|slice(0, 1) %}{% endif %}
-        <div class="reach__map{{ maps|length > 1 ? ' map-rotator' : '' }}"{% if maps|length > 1 %} role="group" aria-roledescription="carousel" aria-label="EAIFR network maps" data-map-rotator{% endif %}>
+        <div class="reach__map{{ maps|length > 1 ? ' map-rotator' : '' }}"{% if maps|length > 1 %} role="group" aria-roledescription="{{ 'carousel'|t }}" aria-label="{{ 'EAIFR network maps'|t }}" data-map-rotator{% endif %}>
 {% if maps|length > 1 %}
             <div class="map-controls">
-                <button type="button" class="map-btn" data-map-prev aria-label="Previous map">←</button>
+                <button type="button" class="map-btn" data-map-prev aria-label="{{ 'Previous map'|t }}">←</button>
                 <div class="map-dots">
-                    {% for m in maps %}<button type="button" class="map-dot{{ loop.first ? ' is-active' : '' }}" data-map-go="{{ loop.index0 }}" aria-label="Show map {{ loop.index }}: {{ m.title }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
+                    {% for m in maps %}<button type="button" class="map-dot{{ loop.first ? ' is-active' : '' }}" data-map-go="{{ loop.index0 }}" aria-label="{{ 'Show map %n%: %title%'|t|replace({'%n%': loop.index, '%title%': m.title}) }}"{% if loop.first %} aria-current="true"{% endif %}></button>{% endfor %}
                 </div>
-                <button type="button" class="map-btn" data-map-next aria-label="Next map">→</button>
-                <button type="button" class="map-btn map-btn--pause" data-map-pause aria-label="Pause map rotation">Pause</button>
+                <button type="button" class="map-btn" data-map-next aria-label="{{ 'Next map'|t }}">→</button>
+                <button type="button" class="map-btn map-btn--pause" data-map-pause aria-label="{{ 'Pause map rotation'|t }}">{{ 'Pause'|t }}</button>
             </div>
 {% endif %}
             <div class="map-slides">
                 {% for m in maps %}
-                <figure class="map-slide{{ loop.first ? ' is-active' : '' }}"{% if maps|length > 1 %} role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ maps|length }}: {{ m.title }}"{% endif %}>
+                <figure class="map-slide{{ loop.first ? ' is-active' : '' }}"{% if maps|length > 1 %} role="group" aria-roledescription="{{ 'slide'|t }}" aria-label="{{ '%n% of %total%: %title%'|t|replace({'%n%': loop.index, '%total%': maps|length, '%title%': m.title}) }}"{% endif %}>
                     {% if maps|length > 1 %}<p class="map-slide__title">{{ m.title }}</p>{% endif %}
                     <img src="/uploads/svg/{{ m.src }}" alt="{{ m.alt }}" loading="lazy" decoding="async" width="4776" height="2738">
                     <figcaption>
-                        <ul class="network-legend" aria-label="Map legend">
+                        <ul class="network-legend" aria-label="{{ 'Map legend'|t }}">
                             <li><span class="network-key partners" aria-hidden="true"></span>{{ m.green }}</li>
                             <li><span class="network-key headquarters" aria-hidden="true"></span>{{ m.gold }}</li>
                         </ul>
@@ -428,7 +428,7 @@
                 {% endfor %}
             </div>
             {% if maps|length > 1 %}
-            <script>
+            {# English keeps the original single-quoted JS literals so its HTML stays byte-identical. #}{% set js_play = lang == 'en' ? "'Play'" : 'Play'|t|json_encode %}{% set js_pause = lang == 'en' ? "'Pause'" : 'Pause'|t|json_encode %}{% set js_start_label = lang == 'en' ? "'Start map rotation'" : 'Start map rotation'|t|json_encode %}{% set js_pause_label = lang == 'en' ? "'Pause map rotation'" : 'Pause map rotation'|t|json_encode %}<script>
             (function () {
                 var root = document.currentScript.closest('[data-map-rotator]');
                 var slides = root.querySelectorAll('.map-slide'), dots = root.querySelectorAll('.map-dot');
@@ -441,7 +441,7 @@
                     dots.forEach(function (d, k) { d.classList.toggle('is-active', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
                 }
                 function tick() { if (!paused && !hover && !document.hidden) show(i + 1); }
-                function label() { pauseBtn.textContent = paused ? 'Play' : 'Pause'; pauseBtn.setAttribute('aria-label', paused ? 'Start map rotation' : 'Pause map rotation'); }
+                function label() { pauseBtn.textContent = paused ? {{ js_play|raw }} : {{ js_pause|raw }}; pauseBtn.setAttribute('aria-label', paused ? {{ js_start_label|raw }} : {{ js_pause_label|raw }}); }
                 root.querySelector('[data-map-prev]').addEventListener('click', function () { show(i - 1); });
                 root.querySelector('[data-map-next]').addEventListener('click', function () { show(i + 1); });
                 dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-map-go')); }); });
@@ -465,9 +465,9 @@
 
     <div class="wrap en__grid">
         <div>
-            <p class="eyebrow">Scientific events</p>
-            <h2>Conferences, schools, workshops.</h2>
-            <p style="margin-top: 1rem;">A key node for physics networks in Africa, hosting ~5 scientific meetings or schools per year, often in collaboration with ICTP.</p>
+            <p class="eyebrow">{{ 'Scientific events'|t }}</p>
+            <h2>{{ 'Conferences, schools, workshops.'|t }}</h2>
+            <p style="margin-top: 1rem;">{{ 'A key node for physics networks in Africa, hosting ~5 scientific meetings or schools per year, often in collaboration with ICTP.'|t }}</p>
 
             <div class="stack">
                 {% if events|length > 0 %}
@@ -475,19 +475,19 @@
                         {% include '@theme/partials/event-card.twig' with { event: e, compact: true } %}
                     {% endfor %}
                 {% else %}
-                    <p class="empty">Browse our schools, seminars and scientific meetings.</p>
+                    <p class="empty">{{ 'Browse our schools, seminars and scientific meetings.'|t }}</p>
                 {% endif %}
             </div>
-            <a href="/events" class="all-link">All events →</a>
+            <a href="/events" class="all-link">{{ 'All events →'|t }}</a>
         </div>
         <div>
-            <p class="eyebrow">News &amp; highlights</p>
-            <h2>News from the institute.</h2>
+            <p class="eyebrow">{{ 'News & highlights'|t }}</p>
+            <h2>{{ 'News from the institute.'|t }}</h2>
 
             <div class="stack">
-                <p class="empty">Our news comes from EAIFR (@ictpeaifr) on X.</p>
+                <p class="empty">{{ 'Our news comes from EAIFR (@ictpeaifr) on X.'|t }}</p>
             </div>
-            <a href="/news" class="all-link">View latest posts →</a>
+            <a href="/news" class="all-link">{{ 'View latest posts →'|t }}</a>
         </div>
     </div>
 </section>
@@ -497,17 +497,17 @@
 
     <div class="wrap">
         <div class="partners__intro">
-            <p class="eyebrow">Partnerships</p>
-            <p>The EAIFR operates in partnership with the University of Rwanda and the Rwandan government, under the auspices of UNESCO, with the ICTP serving as a partner institute. It also collaborates with other international research institutions.</p>
+            <p class="eyebrow">{{ 'Partnerships'|t }}</p>
+            <p>{{ 'The EAIFR operates in partnership with the University of Rwanda and the Rwandan government, under the auspices of UNESCO, with the ICTP serving as a partner institute. It also collaborates with other international research institutions.'|t }}</p>
         </div>
 
-        <p class="partners__label">Principal partners</p>
+        <p class="partners__label">{{ 'Principal partners'|t }}</p>
         <div class="partners__principal">
-            <img src="/uploads/logos/governance-partnerships.png" alt="UNESCO · EAIFR · Government of Rwanda · University of Rwanda · ICTP partner institute" loading="lazy" decoding="async">
+            <img src="/uploads/logos/governance-partnerships.png" alt="{{ 'UNESCO · EAIFR · Government of Rwanda · University of Rwanda · ICTP partner institute'|t }}" loading="lazy" decoding="async">
         </div>
 
         {% if supporter_partners|length > 0 %}
-            <p class="partners__label partners__supporters-label">In collaboration with</p>
+            <p class="partners__label partners__supporters-label">{{ 'In collaboration with'|t }}</p>
             <div class="partners__grid">
                 {% for p in supporter_partners %}
                     {% set logo = p.field('logo', '') %}

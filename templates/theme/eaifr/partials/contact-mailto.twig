@@ -2,14 +2,15 @@
    GitHub Pages can't host a POST endpoint, so we render a styled mailto card
    instead of the contact form. #}
 <div style="display: grid; gap: 1.25rem; max-width: 640px; background: #fff; border-radius: 4px; padding: clamp(1.5rem, 4vw, 2.25rem); border: 1px solid var(--hairline);">
-    <p class="eyebrow">Email us directly</p>
+    <p class="eyebrow">{{ 'Email us directly'|t }}</p>
     <h3 style="font-family: var(--font-serif); font-size: 1.5rem; color: var(--ink); margin: 0;"><span data-eu="info" data-ed="eaifr.org">info [at] eaifr.org</span></h3>
     <p style="margin: 0; color: var(--mid);">
-        We read every message. Please mention your affiliation and topic
+        {% if lang == 'en' %}We read every message. Please mention your affiliation and topic
         (admissions, research collaboration, visit, press) in the subject line
         so we can route it to the right person.
-    </p>
+{% else %}{{ 'We read every message. Please mention your affiliation and topic (admissions, research collaboration, visit, press) in the subject line so we can route it to the right person.'|t }}
+{% endif %}    </p>
     <div>
-        <a data-eu="info" data-ed="eaifr.org" data-subject="EAIFR inquiry" class="btn btn-teal">Open your email client →</a>
+        <a data-eu="info" data-ed="eaifr.org" data-subject="{{ 'EAIFR inquiry'|t }}" class="btn btn-teal">{{ 'Open your email client →'|t }}</a>
     </div>
 </div>

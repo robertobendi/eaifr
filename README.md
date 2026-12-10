@@ -37,6 +37,17 @@ uploads/                                   ← media + brand assets
 bin/                                       ← install-ci.php + export.php (static build)
 ```
 
+## French version
+
+Every public page has a French mirror under `/fr` (`/about` → `/fr/about`), with an EN | FR switch in the header and `hreflang` alternates. It needs no changes in `src/`:
+
+- `config/i18n.php` — loaded by `index.php`: strips `/fr` before routing, exposes `lang`, `|t`, `tf()` and `|ldate` to Twig, and prefixes internal links in French pages with `/fr`.
+- `config/lang/fr/*.php` — French for the theme's interface strings, keyed by the English text used with `{{ 'Text'|t }}`.
+- `*_fr` fields in `config/collections.php` (e.g. `body_fr`) — French CMS content, editable in `/admin`. Empty means the English text is shown.
+- `config/lang/fr-content/{collection}.php` — the French content the seed loads into those fields.
+
+News synced from X stays in English. The static export writes both languages (`dist/` and `dist/fr/`).
+
 ## Content model
 
 Defined in `config/collections.php`; the admin auto-generates CRUD from it.

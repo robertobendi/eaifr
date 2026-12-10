@@ -1,13 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script>document.documentElement.classList.add('js');</script>
-    <title>{% block title %}{{ site.name }} — East African Institute for Fundamental Research{% endblock %}</title>
+    <title>{% block title %}{{ site.name }} — {{ 'East African Institute for Fundamental Research'|t }}{% endblock %}</title>
     {% block meta %}
-        <meta name="description" content="{% block meta_description %}A UNESCO Category II institute for basic sciences in Africa. A partnership of the Government and University of Rwanda with ICTP, established in 2018 in Kigali.{% endblock %}">
+        <meta name="description" content="{% block meta_description %}{{ 'A UNESCO Category II institute for basic sciences in Africa. A partnership of the Government and University of Rwanda with ICTP, established in 2018 in Kigali.'|t }}{% endblock %}">
     {% endblock %}
+    <link rel="alternate" hreflang="en" href="{{ page_path }}">
+    <link rel="alternate" hreflang="fr" href="{{ lang_url(page_path, 'fr') }}">
+    <link rel="alternate" hreflang="x-default" href="{{ page_path }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
@@ -116,6 +119,18 @@
             border-radius: 4px; font-weight: 700;
         }
         .site-nav .apply:hover { background: #c5992f; color: var(--deep-navy); }
+        @media (min-width: 1200px) { html[lang="fr"] .site-nav a { padding: 0.45rem 0.5rem; font-size: 0.8125rem; } html[lang="fr"] .site-nav .apply { padding: 0.55rem 0.85rem; } }
+
+        /* Language switch (EN | FR) */
+        .site-nav a { white-space: nowrap; }
+        .lang-switch { margin-left: auto; display: none; align-items: center; border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden; flex-shrink: 0; }
+        .site-nav + .lang-switch { margin-left: auto; }
+        @media (min-width: 1200px) { .site-nav + .lang-switch { display: inline-flex; margin-left: 0.75rem; } }
+        .mobile-nav .lang-switch { display: inline-flex; align-self: flex-start; margin: 0.5rem 0 0 0.85rem; }
+        .mobile-nav .lang-switch a, .mobile-nav .lang-switch span { min-height: 0; display: inline; padding: 0.6rem 0.8rem; border-radius: 0; font-size: 0.8125rem; }
+        .lang-switch a, .lang-switch span { font-family: var(--font-sans); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em; padding: 0.4rem 0.55rem; line-height: 1; text-decoration: none; color: rgba(27,40,56,0.6); }
+        .lang-switch a:hover { background: rgba(27,40,56,0.06); color: var(--ink); }
+        .lang-switch [aria-current] { background: var(--navy); color: #fff; }
         .menu-toggle { margin-left: auto; display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; background: transparent; border: 0; color: var(--ink); cursor: pointer; padding: 0; border-radius: 8px; }
         .menu-toggle:hover { background: rgba(27,40,56,0.06); }
         @media (min-width: 1200px) { .menu-toggle { display: none; } .mobile-nav.open { display: none; } }
@@ -315,7 +330,7 @@
 <body>
     {% include '@theme/partials/header.twig' %}
 
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">{{ 'Skip to content'|t }}</a>
     <main id="main-content">
         {% block content %}{% endblock %}
     </main>
@@ -324,6 +339,7 @@
 
     <script>
         (function () {
+            var openLabel = {{ 'Open menu'|t|json_encode|raw }}, closeLabel = {{ 'Close menu'|t|json_encode|raw }};
             var path = window.location.pathname.replace(/\/$/, '');
             document.querySelectorAll('.site-nav a, .mobile-nav a').forEach(function (link) {
                 var target = new URL(link.href).pathname.replace(/\/$/, '');
@@ -337,7 +353,7 @@
                 function setMenu(open) {
                     nav.classList.toggle('open', open);
                     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-                    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                    btn.setAttribute('aria-label', open ? closeLabel : openLabel);
                 }
                 btn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
                 document.addEventListener('keydown', function (event) {

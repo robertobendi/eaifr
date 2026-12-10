@@ -1,17 +1,17 @@
 {% extends '@theme/layout.twig' %}
 
-{% set title   = entry.field('title', entry.slug) %}
-{% set eyebrow = entry.field('eyebrow', '') %}
-{% set summary = entry.field('summary', '') %}
-{% set body    = entry.field('body', '') %}
-{% set meta    = entry.field('meta_description', summary) %}
+{% set title   = tf(entry, 'title', entry.slug) %}
+{% set eyebrow = tf(entry, 'eyebrow', '') %}
+{% set summary = tf(entry, 'summary', '') %}
+{% set body    = tf(entry, 'body', '') %}
+{% set meta    = tf(entry, 'meta_description', summary) %}
 
 {% block title %}{{ title }} · EAIFR{% endblock %}
 {% block meta_description %}{{ meta }}{% endblock %}
 
 {% block content %}
 {% include '@theme/partials/page-hero.twig' with {
-    eyebrow: eyebrow ?: 'Page',
+    eyebrow: eyebrow ?: 'Page'|t,
     title:   title,
     summary: summary,
     narrow:  true
@@ -23,7 +23,7 @@
     <div class="{{ entry.slug in ['apply', 'msc-application-guidelines', 'msc-faqs'] ? 'wrap' : 'wrap-narrow' }}">
         {% if entry.slug == 'about' %}
             <figure style="margin: 0 0 3rem; background: #fff; border-radius: 4px; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--hairline);">
-                <img src="/uploads/logos/governance-partnerships.png" alt="UNESCO, EAIFR, the Government of Rwanda, the University of Rwanda, and ICTP" style="display: block; width: 100%; height: auto;" loading="eager" decoding="async">
+                <img src="/uploads/logos/governance-partnerships.png" alt="{{ 'UNESCO, EAIFR, the Government of Rwanda, the University of Rwanda, and ICTP'|t }}" style="display: block; width: 100%; height: auto;" loading="eager" decoding="async">
             </figure>
         {% endif %}
         {% if entry.slug == 'apply' %}
@@ -55,9 +55,9 @@
                             <div class="avatar placeholder" aria-hidden="true">{{ name|replace({'Dr. ': '', 'Prof. ': ''})|first|upper }}</div>
                         {% endif %}
                         <div>
-                            <p class="position">{{ m.field('position') == 'chair' ? 'Chair' : 'Member' }}</p>
+                            <p class="position">{{ (m.field('position') == 'chair' ? 'Chair' : 'Member')|t }}</p>
                             <h4>{{ name }}</h4>
-                            {% if m.field('role') %}<p class="role">{{ m.field('role') }}</p>{% endif %}
+                            {% if m.field('role') %}<p class="role">{{ tf(m, 'role') }}</p>{% endif %}
                         </div>
                     </div>
                 {% endfor %}
@@ -67,7 +67,7 @@
 
         {% if entry.slug == 'about' %}
             <div class="prose" style="margin-top: 2rem;">
-                <h3>International collaborators</h3>
+                <h3>{{ 'International collaborators'|t }}</h3>
                 <ul>
                     {% for partner in entries('partners', 100) %}
                         {% if partner.field('tier') != 'principal' %}

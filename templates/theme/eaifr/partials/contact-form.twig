@@ -1,35 +1,35 @@
 <form method="post" action="/forms/contact" style="display: grid; gap: 1.25rem; max-width: 640px; background: #fff; border-radius: 4px; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--hairline);">
     <div class="field">
-        <label for="contact-name">Name</label>
+        <label for="contact-name">{{ 'Name'|t }}</label>
         <input type="text" id="contact-name" name="name" required>
     </div>
     <div class="field">
-        <label for="contact-email">Email</label>
+        <label for="contact-email">{{ 'Email'|t }}</label>
         <input type="email" id="contact-email" name="email" required>
     </div>
     <div class="field">
-        <label for="contact-affiliation">Affiliation (optional)</label>
+        <label for="contact-affiliation">{{ 'Affiliation (optional)'|t }}</label>
         <input type="text" id="contact-affiliation" name="affiliation">
     </div>
     <div class="field">
-        <label for="contact-topic">Topic</label>
+        <label for="contact-topic">{{ 'Topic'|t }}</label>
         <select id="contact-topic" name="topic">
-            <option value="General inquiry">General inquiry</option>
-            <option value="Admissions">Admissions</option>
-            <option value="Research collaboration">Research collaboration</option>
-            <option value="Visit">Visit</option>
-            <option value="Press">Press</option>
+            <option value="General inquiry">{{ 'General inquiry'|t }}</option>
+            <option value="Admissions">{{ 'Admissions'|t }}</option>
+            <option value="Research collaboration">{{ 'Research collaboration'|t }}</option>
+            <option value="Visit">{{ 'Visit'|t }}</option>
+            <option value="Press">{{ 'Press'|t }}</option>
         </select>
     </div>
     <div class="field">
-        <label for="contact-message">Message</label>
+        <label for="contact-message">{{ 'Message'|t }}</label>
         <textarea id="contact-message" name="message" required></textarea>
     </div>
     <div class="field field--hp" aria-hidden="true">
-        <label for="_hp">Leave this empty</label>
+        <label for="_hp">{{ 'Leave this empty'|t }}</label>
         <input type="text" id="_hp" name="_hp" tabindex="-1" autocomplete="off">
     </div>
     <div>
-        <button type="submit" class="btn btn-teal">Send message →</button>
+        <button type="submit" class="btn btn-teal">{{ 'Send message →'|t }}</button>
     </div>
 </form>

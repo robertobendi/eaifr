@@ -1,16 +1,16 @@
 {% extends '@theme/layout.twig' %}
 
-{% set name     = entry.field('name', entry.slug) %}
-{% set short    = entry.field('short', '') %}
+{% set name     = tf(entry, 'name', entry.slug) %}
+{% set short    = tf(entry, 'short', '') %}
 {% set accent   = entry.field('accent', 'teal') %}
-{% set overview = entry.field('overview', '') %}
+{% set overview = tf(entry, 'overview', '') %}
 {% set cover    = entry.field('cover_image', '') %}
 {% if not cover %}
     {% if entry.slug == 'geophysics' or entry.slug == 'physics-of-the-solid-earth' %}{% set cover = '/uploads/img/research-solid-earth.jpg' %}{% endif %}
     {% if entry.slug == 'condensed-matter-physics' %}{% set cover = '/uploads/img/research-condensed-matter-approved.png' %}{% endif %}
 {% endif %}
 
-{% block title %}{{ name }} · Research · EAIFR{% endblock %}
+{% block title %}{{ name }} · {{ 'Research'|t }} · EAIFR{% endblock %}
 {% block meta_description %}{{ short }} — {{ overview|striptags|slice(0, 140) }}{% endblock %}
 
 {% block content %}
@@ -31,7 +31,7 @@
 
     <div class="wrap-narrow prose">{{ overview|markdown|raw }}</div>
     <div class="wrap-narrow" style="padding-top: 2.5rem;">
-        <a href="/research" class="btn btn-outline">← All research areas</a>
+        <a href="/research" class="btn btn-outline">← {{ 'All research areas'|t }}</a>
     </div>
 </section>
 {% endif %}

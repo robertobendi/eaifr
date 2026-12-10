@@ -1,7 +1,7 @@
 {% extends '@theme/layout.twig' %}
 
-{% block title %}News · EAIFR{% endblock %}
-{% block meta_description %}Latest posts from EAIFR on X.{% endblock %}
+{% block title %}{{ 'News'|t }} · EAIFR{% endblock %}
+{% block meta_description %}{{ 'Latest posts from EAIFR on X.'|t }}{% endblock %}
 
 {% block head %}
 <style>
@@ -14,17 +14,17 @@
 
 {% block content %}
 {% include '@theme/partials/page-hero.twig' with {
-    eyebrow: 'News from EAIFR',
-    title:   'News & announcements',
+    eyebrow: 'News from EAIFR'|t,
+    title:   'News & announcements'|t,
     accent:  '',
-    summary: 'Announcements, events and research highlights from EAIFR (@ictpeaifr) on X.',
+    summary: 'Announcements, events and research highlights from EAIFR (@ictpeaifr) on X.'|t,
     tone:    'cream'
 } %}
 
 <section class="panel bg-warm section-pad" style="position: relative;">
 
     <div class="wrap-narrow" style="position: relative;">
-        <p style="margin-bottom: 2rem;">Follow <a href="https://x.com/ictpeaifr" target="_blank" rel="noopener">@ictpeaifr on X</a>. Posts below are published by that account and reproduced here automatically.</p>
+        <p style="margin-bottom: 2rem;">{{ 'Follow <a href="https://x.com/ictpeaifr" target="_blank" rel="noopener">@ictpeaifr on X</a>. Posts below are published by that account and reproduced here automatically.'|t|raw }}</p>
         {% set x_posts = [] %}
         {% for item in entries %}
             {% if item.field('source_url') %}
@@ -34,18 +34,18 @@
         {% if x_posts %}
             <div class="news-posts">
                 {% for item in x_posts %}
-                    {% set published = item.field('published_at') %}
+                    {% set published = item.field('published_at') %}{% set item_excerpt = tf(item, 'excerpt') %}
                     <div>
                         <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none">
-                            <p lang="en" dir="ltr">{{ item.field('excerpt') }}</p>
+                            <p lang="{{ item_excerpt == item.field('excerpt') ? 'en' : lang }}" dir="ltr">{{ item_excerpt }}</p>
                             &mdash; EAIFR (@ictpeaifr)
-                            <a href="{{ item.field('source_url') }}" target="_blank" rel="noopener">{% if published %}{{ published|date('j F Y') }}{% else %}View post on X{% endif %}</a>
+                            <a href="{{ item.field('source_url') }}" target="_blank" rel="noopener">{% if published %}{{ published|ldate('j F Y') }}{% else %}{{ 'View post on X'|t }}{% endif %}</a>
                         </blockquote>
                     </div>
                 {% endfor %}
             </div>
         {% else %}
-            <p><a href="https://x.com/ictpeaifr" target="_blank" rel="noopener">Read EAIFR posts on X ↗</a></p>
+            <p><a href="https://x.com/ictpeaifr" target="_blank" rel="noopener">{{ 'Read EAIFR posts on X'|t }} ↗</a></p>
         {% endif %}
     </div>
 </section>

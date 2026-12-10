@@ -129,6 +129,11 @@ foreach ($collections as $name => $cfg) {
     }
 }
 
+// French mirror of every page under /fr (see config/i18n.php).
+foreach ($urls as $u) {
+    $urls[] = $u === '/' ? '/fr' : '/fr' . $u;
+}
+
 $urls = array_values(array_unique($urls));
 sort($urls);
 
@@ -165,6 +170,12 @@ foreach ($urls as $url) {
 if ($code === 200) {
     // PHP emitted urls of the form http://127.0.0.1:8765/news/foo. Swap the
     // origin for the canonical one and prepend the base path.
+    // Add the French mirror of each URL.
+    $body = preg_replace_callback(
+        '#<url>\s*<loc>http://' . preg_quote($hostPort, '#') . '(/[^<]*)</loc>(.*?)</url>#s',
+        static fn (array $m): string => $m[0] . "\n  <url><loc>http://{$hostPort}" . ($m[1] === '/' ? '/fr' : '/fr' . $m[1]) . '</loc>' . $m[2] . '</url>',
+        $body,
+    ) ?? $body;
     $body = str_replace('http://' . $hostPort, $baseUrl . $basePath, $body);
     file_put_contents($distDir . '/sitemap.xml', $body);
     echo "✓ /sitemap.xml\n";

@@ -338,6 +338,20 @@ foreach (json_decode(file_get_contents(__DIR__ . '/data/x-posts.json'), true, 51
     $entries[] = ['news', $post['slug'], $post, $post['published_at']];
 }
 
+// French translations (the *_fr fields shown on /fr) live in
+// config/lang/fr-content/{collection}.php as [slug => [field_fr => text]].
+$frContent = [];
+foreach ($entries as &$row) {
+    $file = __DIR__ . '/config/lang/fr-content/' . $row[0] . '.php';
+    if (!array_key_exists($row[0], $frContent)) {
+        $frContent[$row[0]] = is_file($file) ? (require $file) : [];
+    }
+    if (isset($frContent[$row[0]][$row[1]])) {
+        $row[2] = array_replace($row[2], $frContent[$row[0]][$row[1]]);
+    }
+}
+unset($row);
+
 echo "=== EAIFR seed ===\n";
 foreach ($entries as $row) {
     [$collection, $slug, $data] = [$row[0], $row[1], $row[2]];

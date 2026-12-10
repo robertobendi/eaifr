@@ -1,7 +1,7 @@
 {% extends '@theme/layout.twig' %}
 
-{% block title %}Publications · EAIFR{% endblock %}
-{% block meta_description %}Peer-reviewed work from EAIFR researchers across geophysics, condensed matter and beyond.{% endblock %}
+{% block title %}{{ 'Publications'|t }} · EAIFR{% endblock %}
+{% block meta_description %}{{ 'Peer-reviewed work from EAIFR researchers across geophysics, condensed matter and beyond.'|t }}{% endblock %}
 
 {% block head %}
 <style>
@@ -38,10 +38,10 @@
 
 {% block content %}
 {% include '@theme/partials/page-hero.twig' with {
-    eyebrow: 'Publications',
-    title:   'Research publications',
+    eyebrow: 'Publications'|t,
+    title:   'Research publications'|t,
     accent:  '',
-    summary: 'Browse publications from the institute, from journal articles to book chapters. Search by title, author or journal.',
+    summary: 'Browse publications from the institute, from journal articles to book chapters. Search by title, author or journal.'|t,
     tone:    'cream'
 } %}
 
@@ -58,16 +58,16 @@
                 {% if area and area not in areas %}{% set areas = areas|merge([area]) %}{% endif %}
             {% endfor %}
             <div class="pub-index">
-                <p class="pub-index__intro">{{ entries|length }} publications · 2018–2026</p>
+                <p class="pub-index__intro">{{ '%n% publications · 2018–2026'|t|replace({'%n%': entries|length}) }}</p>
                 <form class="pub-explorer" role="search" data-publication-explorer>
                     <label class="pub-explorer__search">
-                        <span class="sr-only">Search publications</span>
+                        <span class="sr-only">{{ 'Search publications'|t }}</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m20 20-4.35-4.35"></path></svg>
-                        <input type="search" name="q" placeholder="Search title, author, or journal" autocomplete="off" data-publication-query>
+                        <input type="search" name="q" placeholder="{{ 'Search title, author, or journal'|t }}" autocomplete="off" data-publication-query>
                     </label>
-                    <label><span class="sr-only">Filter by year</span><select name="year" data-publication-year><option value="">All years</option>{% for year in years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}</select></label>
-                    <label><span class="sr-only">Filter by research area</span><select name="area" data-publication-area><option value="">All areas</option>{% for area in areas %}<option value="{{ area }}">{{ area|replace({'-': ' '})|title }}</option>{% endfor %}</select></label>
-                    <div class="pub-explorer__meta"><span aria-live="polite" data-publication-count>{{ entries|length }} results</span><button type="reset" class="pub-explorer__clear" data-publication-clear hidden>Clear filters</button></div>
+                    <label><span class="sr-only">{{ 'Filter by year'|t }}</span><select name="year" data-publication-year><option value="">{{ 'All years'|t }}</option>{% for year in years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}</select></label>
+                    <label><span class="sr-only">{{ 'Filter by research area'|t }}</span><select name="area" data-publication-area><option value="">{{ 'All areas'|t }}</option>{% for area in areas %}<option value="{{ area }}">{{ (area|replace({'-': ' '})|title)|t }}</option>{% endfor %}</select></label>
+                    <div class="pub-explorer__meta"><span aria-live="polite" data-publication-count>{{ '%n% results'|t|replace({'%n%': entries|length}) }}</span><button type="reset" class="pub-explorer__clear" data-publication-clear hidden>{{ 'Clear filters'|t }}</button></div>
                 </form>
                 {% set current_year = '' %}
                 {% for p in entries %}
@@ -86,10 +86,10 @@
                     </a></li>
                 {% endfor %}
                 </ul>
-                <p class="pub-empty" data-publication-empty>No matching publications. Try a different search or clear the filters.</p>
+                <p class="pub-empty" data-publication-empty>{{ 'No matching publications. Try a different search or clear the filters.'|t }}</p>
             </div>
         {% else %}
-            <div class="empty-state"><p>Publications listing coming soon.</p></div>
+            <div class="empty-state"><p>{{ 'Publications listing coming soon.'|t }}</p></div>
         {% endif %}
     </div>
 </section>
@@ -125,7 +125,7 @@
                 var heading = index.querySelector('[data-publication-year-group="' + group.dataset.publicationList + '"]');
                 if (heading) heading.hidden = !hasVisible;
             });
-            count.textContent = visible + (visible === 1 ? ' result' : ' results');
+            count.textContent = visible + (visible === 1 ? '{{ ' result'|t|raw }}' : '{{ ' results'|t|raw }}');
             clear.hidden = !(term || year.value || area.value);
             index.classList.toggle('is-empty', visible === 0);
         }
