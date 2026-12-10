@@ -160,6 +160,9 @@ foreach ($urls as $url) {
         continue;
     }
     $body = rewriteHtmlPaths($body, $basePath);
+    // Absolute URLs (hreflang alternates) point at the dev server: swap in
+    // the canonical origin.
+    $body = str_replace('http://' . $hostPort, $baseUrl . $basePath, $body);
     writePage($distDir, $url, $body);
     $ok++;
     echo "✓ {$url}\n";

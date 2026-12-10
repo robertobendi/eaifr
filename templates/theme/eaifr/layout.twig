@@ -8,9 +8,11 @@
     {% block meta %}
         <meta name="description" content="{% block meta_description %}{{ 'A UNESCO Category II institute for basic sciences in Africa. A partnership of the Government and University of Rwanda with ICTP, established in 2018 in Kigali.'|t }}{% endblock %}">
     {% endblock %}
-    <link rel="alternate" hreflang="en" href="{{ page_path }}">
-    <link rel="alternate" hreflang="fr" href="{{ lang_url(page_path, 'fr') }}">
-    <link rel="alternate" hreflang="x-default" href="{{ page_path }}">
+    {% block alternates %}
+    <link rel="alternate" hreflang="en" href="{{ site.url ~ page_path }}">
+    <link rel="alternate" hreflang="fr" href="{{ site.url ~ lang_url(page_path, 'fr') }}">
+    <link rel="alternate" hreflang="x-default" href="{{ site.url ~ page_path }}">
+    {% endblock %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
@@ -131,6 +133,13 @@
         .lang-switch a, .lang-switch span { font-family: var(--font-sans); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em; padding: 0.4rem 0.55rem; line-height: 1; text-decoration: none; color: rgba(27,40,56,0.6); }
         .lang-switch a:hover { background: rgba(27,40,56,0.06); color: var(--ink); }
         .lang-switch [aria-current] { background: var(--navy); color: #fff; }
+        /* Language suggestion bar (shown by script, never a redirect) */
+        .lang-suggest { background: var(--deep-navy); color: #fff; font-family: var(--font-sans); font-size: 0.875rem; }
+        .lang-suggest__inner { display: flex; align-items: center; gap: 0.75rem 1.25rem; flex-wrap: wrap; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+        .lang-suggest p { margin: 0; }
+        .lang-suggest a { color: var(--gold); font-weight: 700; }
+        .lang-suggest button { margin-left: auto; background: transparent; border: 0; color: rgba(255,255,255,0.75); font: inherit; font-size: 1.25rem; line-height: 1; cursor: pointer; padding: 0.25rem 0.5rem; border-radius: 4px; }
+        .lang-suggest button:hover { color: #fff; background: rgba(255,255,255,0.1); }
         .menu-toggle { margin-left: auto; display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; background: transparent; border: 0; color: var(--ink); cursor: pointer; padding: 0; border-radius: 8px; }
         .menu-toggle:hover { background: rgba(27,40,56,0.06); }
         @media (min-width: 1200px) { .menu-toggle { display: none; } .mobile-nav.open { display: none; } }
@@ -400,6 +409,52 @@
             });
         })();
 
+    </script>
+    <script>
+        // Language: remember an explicit choice, and suggest (never force)
+        // the other language when the browser prefers it. Search engines and
+        // shared links always get the page that was asked for.
+        (function () {
+            var KEY = 'eaifr-lang', page = document.documentElement.lang;
+            function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+            function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+            document.querySelectorAll('.lang-switch a[hreflang]').forEach(function (a) {
+                a.addEventListener('click', function () { set(a.getAttribute('hreflang')); });
+            });
+            if (get()) return;
+
+            var other = document.querySelector('.lang-switch a[hreflang]');
+            if (!other) return;
+            var target = other.getAttribute('hreflang');
+            var prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+            var preferred = null;
+            for (var i = 0; i < prefs.length; i++) {
+                var code = String(prefs[i]).toLowerCase().slice(0, 2);
+                if (code === 'en' || code === 'fr') { preferred = code; break; }
+            }
+            if (preferred !== target) return;
+
+            var copy = target === 'fr'
+                ? { text: 'Ce site est aussi disponible en français.', link: 'Voir en français', close: 'Fermer' }
+                : { text: 'This site is also available in English.', link: 'View in English', close: 'Close' };
+            var bar = document.createElement('div');
+            bar.className = 'lang-suggest';
+            bar.setAttribute('role', 'region');
+            bar.setAttribute('aria-label', copy.text);
+            bar.lang = target;
+            bar.innerHTML = '<div class="wrap lang-suggest__inner"><p></p><a></a><button type="button">\u00d7</button></div>';
+            bar.querySelector('p').textContent = copy.text;
+            var link = bar.querySelector('a');
+            link.href = other.href;
+            link.hreflang = target;
+            link.textContent = copy.link + ' \u2192';
+            link.addEventListener('click', function () { set(target); });
+            var close = bar.querySelector('button');
+            close.setAttribute('aria-label', copy.close);
+            close.addEventListener('click', function () { set(page); bar.remove(); });
+            document.body.insertBefore(bar, document.body.firstChild);
+        })();
     </script>
     {% block scripts %}{% endblock %}
 </body>
